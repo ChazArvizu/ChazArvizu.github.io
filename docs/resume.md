@@ -5,12 +5,9 @@ description: Resume for Chaz Arvizu, Software Engineer
 
 # Chaz's Resume
 
-## Download
-[Click Here To View/Download My Resume!](/Chaz_Arvizu_Resume.pdf)
-
 # Chaz Arvizu - Software Engineer
 
-[cryan018@gmail.com](mailto:cryan018@gmail.com) · (562) 266-7671 · [www.chazarvizu.com](https://www.chazarvizu.com/) · Maryville, TN
+[cryan018@gmail.com](mailto:cryan018@gmail.com) · [www.chazarvizu.com](https://www.chazarvizu.com/) · Austin, TX
 
 ## Education
 **B.S. Computer Science** - California State University Long Beach  
@@ -43,6 +40,8 @@ September 2018 - December 2023
 - Practiced agile development with SCRUM methodology, managing sprints and tasks with JIRA to meet project deadlines
 
 ## Professional Experience
+**SDET at Charles Schwab**
+
 **[Tau Beta PI - Engineering Honor Society](https://www.tbp.org/recruit/recruitHome.cfm) - Vice President**  
 November 2022 - December 2023  
 - Helped lead the on campus Engineering Honors Society as second in command, increasing membership by 40% through engaging events, and effective communication strategies.

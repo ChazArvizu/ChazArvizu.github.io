@@ -21,5 +21,5 @@ features:
   - title: Skills
     details: "Languages: Python, HTML, CSS, JavaScript, C, Markdown, TypeScript, SQL. Frameworks: Django, Expo, Vue.js, Vuepress, Tailwind CSS, DaisyUI, Flutter, Nuxt.js."
   - title: Experience
-    details: Tau Beta Pi Engineering Honor Society Vice President, November 2022 - December 2023. Ralphs Starbucks Barista, January 2018 - June 2024.
+    details: SDET at Charles Schwab. Tau Beta Pi Engineering Honor Society Vice President, November 2022 - December 2023. Ralphs Starbucks Barista, January 2018 - June 2024.
 ---
