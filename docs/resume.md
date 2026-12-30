@@ -5,6 +5,8 @@ description: Resume for Chaz Arvizu, Software Engineer
 
 # Chaz's Resume
 
+<!-- TODO: add link to updated resume PDF -->
+
 # Chaz Arvizu - Software Engineer
 
 [cryan018@gmail.com](mailto:cryan018@gmail.com) · [www.chazarvizu.com](https://www.chazarvizu.com/) · Austin, TX
@@ -40,7 +42,8 @@ September 2018 - December 2023
 - Practiced agile development with SCRUM methodology, managing sprints and tasks with JIRA to meet project deadlines
 
 ## Professional Experience
-**SDET at Charles Schwab**
+**SDET at Charles Schwab**  
+January 2025 - Present
 
 **[Tau Beta PI - Engineering Honor Society](https://www.tbp.org/recruit/recruitHome.cfm) - Vice President**  
 November 2022 - December 2023  
@@ -48,11 +51,7 @@ November 2022 - December 2023
 - Planned events that occurred on and off campus by working with both the school and other officers of Tau Beta Pi, to ensure an enjoyable experience for members of Tau Beta Pi.
 - Delegated tasks to different chair positions of Tau Beta Pi, to streamline planning and division of tasks.
 
-**Ralphs Starbucks Barista**  
-January 2018 - June 2024  
-- Learned effective communication in a work environment to enhance the customer experience.
-- Provided customer service with a positive attitude and attention to detail, ensuring every customer left satisfied.
-- Demonstrated time management skills by balancing school and work.
+**Barista - Ralphs Starbucks** January 2018 - June 2024
 
 ## Career Objective
 Expand knowledge on software engineering and the application of software. Gain work experience in a company environment. Eager to expand upon problem solving skills in a team environment. Interested in improving leadership skills. **Willing to relocate for the right opportunity.**
