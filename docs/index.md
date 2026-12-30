@@ -16,11 +16,10 @@ hero:
     
 
 features:
-  - title: Feature A
-    details: Lorem ipsum dolor sit amet, consectetur adipiscing elit
-  - title: Feature B
-    details: Lorem ipsum dolor sit amet, consectetur adipiscing elit
-  - title: Feature C
-    details: Lorem ipsum dolor sit amet, consectetur adipiscing elit
+  - title: Education
+    details: B.S. Computer Science, California State University Long Beach. GPA 3.370. September 2018 - December 2023.
+  - title: Skills
+    details: "Languages: Python, HTML, CSS, JavaScript, C, Markdown, TypeScript, SQL. Frameworks: Django, Expo, Vue.js, Vuepress, Tailwind CSS, DaisyUI, Flutter, Nuxt.js."
+  - title: Experience
+    details: Tau Beta Pi Engineering Honor Society Vice President, November 2022 - December 2023. Ralphs Starbucks Barista, January 2018 - June 2024.
 ---
-
