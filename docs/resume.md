@@ -46,9 +46,9 @@ November 2022 - December 2023
 - Utilized Nuxt.js and Tailwind CSS to create a responsive and visually appealing website, ensuring a seamless user experience across devices.
 
 ## Skills
-**Languages**: Python, HTML, CSS, JavaScript, C, TypeScript, SQL, Java, C#
+**Languages**: Java, C#, Python, HTML, CSS, JavaScript, C, TypeScript, SQL
 
-**Frameworks**: Django, Expo, Vue.js, VitePress, Tailwind CSS, DaisyUI, Flutter, Nuxt.js, Appium, Reqnroll, .NET
+**Frameworks**: Appium, Reqnroll, .NET, Django, Expo, Vue.js, VitePress, Tailwind CSS, DaisyUI, Flutter, Nuxt.js
 
 **Tools**: GitHub, DigitalOcean, JIRA, Google Workspace, Flutter Flow, Firebase, Ghidra, Markdown
 
