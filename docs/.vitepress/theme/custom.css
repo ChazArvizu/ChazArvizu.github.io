@@ -1,3 +1,21 @@
 :root {
   --vp-c-brand-1: #3A8DFF;
 }
+
+.tech-logo {
+  display: block;
+  width: min(50%, 280px);
+  height: auto;
+  margin: 1.25rem auto;
+}
+
+.tech-logo.rounded {
+  border-radius: 5px;
+}
+
+.tech-logo.on-dark {
+  background: #111;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  box-sizing: content-box;
+}
