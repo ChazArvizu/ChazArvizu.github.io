@@ -28,8 +28,6 @@ LiftJourn was released on the iOS App Store. The informational website for LiftJ
 
 ### Frontend: Expo & Nuxt.js
 
-<img class="tech-logo on-dark" src="/logo-wordmark.svg" alt="Expo logo" />
-
 ### Expo
 Expo is a powerful framework and platform for creating universal React applications. It revolutionizes the development process by allowing quick and easy creation of native apps for both iOS and Android from a single codebase. I've chosen Expo to build the frontend of LiftJourn's mobile application, leveraging its robust toolset and streamlined deployment process.
 
@@ -62,8 +60,6 @@ Expo Go is a powerful tool for mobile app developers, especially those working o
 2. **Simple Setup:** Just download the Expo Go mobile app and scan the QR code that appears in the console after running `npx expo start`.
 3. **Real-time Updates:** The app bundles your code on-the-fly, allowing for instant testing of changes.
 4. **Device Features:** Expo Go provides access to device-specific features with a development build, enabling comprehensive testing.
-
-<img class="tech-logo on-dark" src="/logo-green-white.png" alt="Nuxt logo" />
 
 ### Nuxt.js (Static Site)
 
@@ -122,12 +118,8 @@ PostgreSQL is the best-supported database for Django. It offers a wide range of 
 ### Caching: Redis
 Redis caching was added to improve API and database performance, reducing response times.
 
-<img class="tech-logo on-dark" src="/openai-white-lockup.svg" alt="OpenAI logo" />
-
 ### OpenAI: GPT-4o-mini API
 The GPT-4o-mini API is a very powerful tool for integrating Artificial Intelligence functionalities into an application. In my use case, the 4o-mini model is a very accurate and affordable model to help boost the users experience. LiftJourn utilized the API in the following functionalities: Personalized Workout Routines, Exercise Statistical Analysis, and Autofill for Workouts Based on Past Data.
-
-<img class="tech-logo rounded" src="/do-icon.png" alt="DigitalOcean logo" />
 
 ### Deployment: Digital Ocean
 DigitalOcean is a cloud service provider that offers competitive pricing, with a straightforward pricing model that includes transparent pricing for all of their services. It also provides simple documentation, making it easy for developers to set up and manage servers, databases, and other cloud infrastructure components.

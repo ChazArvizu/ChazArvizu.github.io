@@ -3,7 +3,17 @@
     <div id="solar-system-container" ref="container"></div>
     <div class="controls">
       <label for="numPlanets"><b>Number of Planets:</b></label>
-      <input id="numPlanets" type="number" v-model.number="numPlanets" min="1" max="7">
+      <input
+        id="numPlanets"
+        type="number"
+        v-model.number="numPlanets"
+        min="1"
+        max="10"
+        @input="clampPlanetCount"
+        @change="clampPlanetCount"
+        @blur="clampPlanetCount"
+      >
+      <span class="hint">Enter number 1-10</span>
     </div>
   </div>
 </template>
@@ -21,7 +31,17 @@ export default {
   },
   watch: {
     numPlanets() {
+      this.clampPlanetCount()
       this.updateSketch()
+    },
+  },
+  methods: {
+    clampPlanetCount() {
+      const parsed = Number(this.numPlanets)
+      const next = Number.isFinite(parsed) ? Math.min(10, Math.max(1, Math.round(parsed))) : 1
+      if (this.numPlanets !== next) {
+        this.numPlanets = next
+      }
     },
   },
   async mounted() {
@@ -45,7 +65,8 @@ export default {
           canvas.parent(this.$refs.container)
           sun = new Body(16, p.createVector(0, 0), p.createVector(0, 0), p.color(55, 100, 100))
 
-          for (let i = 0; i < this.numPlanets; i++) {
+          const planetCount = Math.min(10, Math.max(1, Math.round(Number(this.numPlanets) || 1)))
+          for (let i = 0; i < planetCount; i++) {
             const mass = p.random(4, 7)
             const radius = p.random(sun.d * 2, Math.min(canvasWidth / 2, canvasHeight / 2))
             const angle = p.random(0, p.TWO_PI)
@@ -66,7 +87,7 @@ export default {
         p.draw = () => {
           p.background(0)
           p.translate(p.width / 2, p.height / 2)
-          for (let i = this.numPlanets - 1; i >= 0; i--) {
+          for (let i = planets.length - 1; i >= 0; i--) {
             sun.attract(planets[i])
             planets[i].move()
             planets[i].show()
@@ -192,5 +213,9 @@ export default {
 .controls input {
   margin-left: 0.5rem;
   width: 4rem;
+}
+
+.controls .hint {
+  margin-left: 0.5rem;
 }
 </style>
