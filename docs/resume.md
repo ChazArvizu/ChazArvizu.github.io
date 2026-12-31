@@ -20,6 +20,15 @@ January 2025 - Present
 **Barista - Ralphs Starbucks**  
 January 2018 - June 2024
 
+## Certifications
+**[Google Cloud Associate Cloud Engineer](https://www.credly.com/badges/b5c23762-06cf-44e6-a20a-5246938d1b4c)**  
+Google Cloud  
+Issued April 2025, expires April 2028
+
+**[Professional Scrum Developer I (PSD I)](https://www.credly.com/badges/a6f16376-0b44-4e11-8c0b-63cb420566b8)**  
+Scrum.org  
+Issued May 2025
+
 ## Leadership
 **[Tau Beta Pi - Engineering Honor Society](https://www.tbp.org/) - Vice President**  
 November 2022 - December 2023  
