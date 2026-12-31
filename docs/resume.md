@@ -32,10 +32,6 @@ September 2018 - December 2023
 - Designed and developed an informational website for the LiftJourn app using Nuxt.js, providing users with detailed insights into app features, updates, and benefits.
 - Utilized Nuxt.js and Tailwind CSS to create a responsive and visually appealing website, ensuring a seamless user experience across devices.
 
-**[Senior Design Class - Gym Rat - Mobile/Web App](/projects)**
-- Created a mobile app using Flutter and Firebase for iOS and Android platforms on a team.
-- Practiced agile development with SCRUM methodology, managing sprints and tasks with JIRA to meet project deadlines
-
 ## Professional Experience
 **SDET at Charles Schwab**  
 January 2025 - Present
