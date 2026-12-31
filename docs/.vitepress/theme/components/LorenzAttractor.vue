@@ -8,7 +8,11 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 const canvasEl = ref(null)
 let timerId = null
 let running = false
+let pausedByVisibility = false
 let resizeObserver = null
+let themeObserver = null
+let visibilityHandler = null
+let drawFrame = null
 
 onMounted(() => {
   DrawLorenz()
@@ -24,7 +28,21 @@ onBeforeUnmount(() => {
     resizeObserver.disconnect()
     resizeObserver = null
   }
+  if (themeObserver) {
+    themeObserver.disconnect()
+    themeObserver = null
+  }
+  if (visibilityHandler) {
+    document.removeEventListener('visibilitychange', visibilityHandler)
+    visibilityHandler = null
+  }
 })
+
+function themeStroke() {
+  const brand = getComputedStyle(document.documentElement).getPropertyValue('--vp-c-brand-1').trim()
+  if (brand) return brand
+  return document.documentElement.classList.contains('dark') ? '#7eb6ff' : '#1d4ed8'
+}
 
 function DrawLorenz() {
   const canvas = canvasEl.value
@@ -99,7 +117,7 @@ function DrawLorenz() {
       return [xClipped, yClipped]
     }
 
-    ctx.strokeStyle = 'blue'
+    ctx.strokeStyle = themeStroke()
     ctx.lineWidth = 1
     ctx.beginPath()
     path.map(map).forEach((p) => ctx.lineTo(p[0], p[1]))
@@ -107,34 +125,63 @@ function DrawLorenz() {
   }
 
   const path = [{ x: 1, y: 1, z: 1 }]
-  function step() {
-    if (!running) return
+  function renderFrame() {
     ctx.clearRect(0, 0, canvas.width, canvas.height)
-    extendPath(path, 10)
     const scaled = scale(path, canvas.width, canvas.height)
     draw(scaled)
+  }
+
+  function step() {
+    if (!running || pausedByVisibility) return
+    extendPath(path, 10)
+    renderFrame()
     while (path.length > 1600) path.shift()
     timerId = setTimeout(step, 1000 / 60)
   }
 
+  drawFrame = renderFrame
+
   resizeCanvas()
   resizeObserver = new ResizeObserver(() => {
     resizeCanvas()
+    if (path.length) renderFrame()
   })
   resizeObserver.observe(canvas)
 
+  themeObserver = new MutationObserver(() => {
+    if (path.length) renderFrame()
+  })
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+
+  visibilityHandler = () => {
+    if (document.visibilityState === 'hidden') {
+      pausedByVisibility = true
+      if (timerId) {
+        clearTimeout(timerId)
+        timerId = null
+      }
+      return
+    }
+    if (pausedByVisibility && running) {
+      pausedByVisibility = false
+      step()
+    }
+  }
+  document.addEventListener('visibilitychange', visibilityHandler)
+
   running = true
-  step()
+  pausedByVisibility = document.visibilityState === 'hidden'
+  if (!pausedByVisibility) step()
 }
 </script>
 
 <style scoped>
 .lorenz-canvas {
   display: block;
-  border: 1px solid #ccc;
+  border: 1px solid var(--vp-c-divider);
   width: 100%;
   max-width: 100%;
   height: auto;
-  background: #fff;
+  background: var(--vp-c-bg);
 }
 </style>

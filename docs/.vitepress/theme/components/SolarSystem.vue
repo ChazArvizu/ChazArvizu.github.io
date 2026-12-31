@@ -6,12 +6,13 @@
       <input
         id="numPlanets"
         type="number"
-        v-model.number="numPlanets"
+        :value="planetInput"
         min="1"
         max="10"
-        @input="clampPlanetCount"
-        @change="clampPlanetCount"
-        @blur="clampPlanetCount"
+        @input="planetInput = $event.target.value"
+        @change="commitPlanetCount"
+        @blur="commitPlanetCount"
+        @keydown.enter.prevent="commitPlanetCount"
       >
       <span class="hint">Enter number 1-10</span>
     </div>
@@ -25,22 +26,28 @@ export default {
     return {
       sketch: null,
       numPlanets: 4,
+      planetInput: '4',
       containerWidth: 0,
       p5: null,
     }
   },
-  watch: {
-    numPlanets() {
-      this.clampPlanetCount()
-      this.updateSketch()
-    },
-  },
   methods: {
-    clampPlanetCount() {
-      const parsed = Number(this.numPlanets)
-      const next = Number.isFinite(parsed) ? Math.min(10, Math.max(1, Math.round(parsed))) : 1
+    commitPlanetCount() {
+      const raw = String(this.planetInput ?? '').trim()
+      if (raw === '') {
+        this.planetInput = String(this.numPlanets)
+        return
+      }
+      const parsed = Number(raw)
+      if (!Number.isFinite(parsed)) {
+        this.planetInput = String(this.numPlanets)
+        return
+      }
+      const next = Math.min(10, Math.max(1, Math.round(parsed)))
+      this.planetInput = String(next)
       if (this.numPlanets !== next) {
         this.numPlanets = next
+        this.updateSketch()
       }
     },
   },
