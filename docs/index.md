@@ -16,11 +16,10 @@ hero:
     
 
 features:
-  - title: Feature A
-    details: Lorem ipsum dolor sit amet, consectetur adipiscing elit
-  - title: Feature B
-    details: Lorem ipsum dolor sit amet, consectetur adipiscing elit
-  - title: Feature C
-    details: Lorem ipsum dolor sit amet, consectetur adipiscing elit
+  - title: Education
+    details: B.S. Computer Science, California State University Long Beach. GPA 3.370.
+  - title: Skills
+    details: Java, C#, Python, TypeScript; Appium, Reqnroll, .NET, Django, Vue.
+  - title: Experience
+    details: SDET at Charles Schwab, January 2025 - Present. Tau Beta Pi Vice President.
 ---
-
