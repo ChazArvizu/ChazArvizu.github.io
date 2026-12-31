@@ -21,7 +21,7 @@ January 2025 - Present
 January 2018 - June 2024
 
 ## Leadership
-**[Tau Beta Pi - Engineering Honor Society](https://www.tbp.org/recruit/recruitHome.cfm) - Vice President**  
+**[Tau Beta Pi - Engineering Honor Society](https://www.tbp.org/) - Vice President**  
 November 2022 - December 2023  
 - Helped lead the on-campus Engineering Honor Society as second in command, increasing membership by 40% through engaging events and effective communication strategies.
 - Planned events that occurred on and off campus by working with both the school and other officers of Tau Beta Pi, to ensure an enjoyable experience for members of Tau Beta Pi.
