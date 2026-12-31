@@ -16,8 +16,8 @@ hero:
     
 
 features:
-  - title: Education
-    details: B.S. Computer Science, California State University Long Beach. GPA 3.370.
+  - title: Certifications
+    details: Google Cloud Associate Cloud Engineer. Professional Scrum Developer I (PSD I).
   - title: Skills
     details: Java, C#, Python, TypeScript; Appium, Reqnroll, .NET, Django, Vue.
   - title: Experience
