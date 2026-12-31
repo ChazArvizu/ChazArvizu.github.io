@@ -16,11 +16,10 @@ hero:
     
 
 features:
-  - title: Feature A
-    details: Lorem ipsum dolor sit amet, consectetur adipiscing elit
-  - title: Feature B
-    details: Lorem ipsum dolor sit amet, consectetur adipiscing elit
-  - title: Feature C
-    details: Lorem ipsum dolor sit amet, consectetur adipiscing elit
+  - title: Certifications
+    details: Google Cloud Associate Cloud Engineer. Professional Scrum Developer I (PSD I).
+  - title: Skills
+    details: Java, C#, Python, TypeScript; Appium, Reqnroll, .NET, Django, Expo, Vue.
+  - title: Experience
+    details: SDET at Charles Schwab, January 2025 - Present. Tau Beta Pi Vice President.
 ---
-
