@@ -10,7 +10,7 @@ description: Resume for Chaz Arvizu
 [cryan018@gmail.com](mailto:cryan018@gmail.com) · [www.chazarvizu.com](https://www.chazarvizu.com/) · Austin, TX
 
 ## Summary
-SDET at Charles Schwab with full-stack development experience in Django, Expo, and Vue.
+SDET at Charles Schwab, writing automated tests in Java with Appium and C# with Reqnroll on .NET. Full-stack development experience with Django, Expo, and Vue, including a mobile app released on the iOS App Store.
 
 ## Professional Experience
 **SDET at Charles Schwab**  
