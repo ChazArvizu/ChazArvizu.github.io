@@ -1,27 +1,30 @@
 ---
 title: Resume
-description: Resume for Chaz Arvizu, Software Engineer
+description: Resume for Chaz Arvizu
 ---
 
-# Chaz's Resume
+# Chaz Arvizu
 
 <!-- TODO: add link to updated resume PDF -->
 
-# Chaz Arvizu - Software Engineer
-
 [cryan018@gmail.com](mailto:cryan018@gmail.com) · [www.chazarvizu.com](https://www.chazarvizu.com/) · Austin, TX
 
-## Education
-**B.S. Computer Science** - California State University Long Beach  
-GPA: 3.370  
-September 2018 - December 2023
+## Summary
+SDET at Charles Schwab with full-stack development experience in Django, Expo, and Vue.
 
-## Skills
-**Languages**: Python, HTML, CSS, JavaScript, C, Markdown, TypeScript, SQL
+## Professional Experience
+**SDET at Charles Schwab**  
+January 2025 - Present  
+- Write automated tests in Java with Appium and in C# with Reqnroll on .NET.
 
-**Frameworks**: Django, Expo, Vue.js, Vuepress, Tailwind CSS, DaisyUI, Flutter, Nuxt.js
+**Barista - Ralphs Starbucks** January 2018 - June 2024
 
-**Tools**: GitHub, DigitalOcean, JIRA, Google Workspace, Flutter Flow, Firebase, Ghidra
+## Leadership
+**[Tau Beta PI - Engineering Honor Society](https://www.tbp.org/recruit/recruitHome.cfm) - Vice President**  
+November 2022 - December 2023  
+- Helped lead the on campus Engineering Honors Society as second in command, increasing membership by 40% through engaging events, and effective communication strategies.
+- Planned events that occurred on and off campus by working with both the school and other officers of Tau Beta Pi, to ensure an enjoyable experience for members of Tau Beta Pi.
+- Delegated tasks to different chair positions of Tau Beta Pi, to streamline planning and division of tasks.
 
 ## Projects
 **LiftJourn - Full Stack Mobile Application and Informational Website**
@@ -32,17 +35,14 @@ September 2018 - December 2023
 - Designed and developed an informational website for the LiftJourn app using Nuxt.js, providing users with detailed insights into app features, updates, and benefits.
 - Utilized Nuxt.js and Tailwind CSS to create a responsive and visually appealing website, ensuring a seamless user experience across devices.
 
-## Professional Experience
-**SDET at Charles Schwab**  
-January 2025 - Present
+## Skills
+**Languages**: Python, HTML, CSS, JavaScript, C, Markdown, TypeScript, SQL, Java, C#
 
-**[Tau Beta PI - Engineering Honor Society](https://www.tbp.org/recruit/recruitHome.cfm) - Vice President**  
-November 2022 - December 2023  
-- Helped lead the on campus Engineering Honors Society as second in command, increasing membership by 40% through engaging events, and effective communication strategies.
-- Planned events that occurred on and off campus by working with both the school and other officers of Tau Beta Pi, to ensure an enjoyable experience for members of Tau Beta Pi.
-- Delegated tasks to different chair positions of Tau Beta Pi, to streamline planning and division of tasks.
+**Frameworks**: Django, Expo, Vue.js, Vuepress, Tailwind CSS, DaisyUI, Flutter, Nuxt.js, Appium, Reqnroll, .NET
 
-**Barista - Ralphs Starbucks** January 2018 - June 2024
+**Tools**: GitHub, DigitalOcean, JIRA, Google Workspace, Flutter Flow, Firebase, Ghidra
 
-## Career Objective
-Expand knowledge on software engineering and the application of software. Gain work experience in a company environment. Eager to expand upon problem solving skills in a team environment. Interested in improving leadership skills. **Willing to relocate for the right opportunity.**
+## Education
+**B.S. Computer Science** - California State University Long Beach  
+GPA: 3.370  
+September 2018 - December 2023
