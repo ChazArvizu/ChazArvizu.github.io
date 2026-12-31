@@ -24,16 +24,11 @@ September 2018 - December 2023
 **Tools**: GitHub, DigitalOcean, JIRA, Google Workspace, Flutter Flow, Firebase, Ghidra
 
 ## Projects
-**[LiftJourn - Full Stack Mobile Application](/projects)**
-
-[Available on the iOS App Store](https://apps.apple.com/us/app/liftjourn/id6588801960?platform=iphone)
+**LiftJourn - Full Stack Mobile Application and Informational Website**
 - Released a full-stack application using Django REST framework and Expo on the iOS app store, incorporating features such as AI enhanced exercise tracking, and social features.
 - Integrated OpenAI API to provide personalized user experiences, leveraging GPT model to recommend tailored workout routines based on user preferences and performance data.
 - Deployed and managed the application on DigitalOcean App platform.
 - Implemented caching strategies using Redis to enhance API and database performance, reducing response times and improving user experience.
-
-**[LiftJourn - Informational Website](https://www.liftjourn.com/)**
-
 - Designed and developed an informational website for the LiftJourn app using Nuxt.js, providing users with detailed insights into app features, updates, and benefits.
 - Utilized Nuxt.js and Tailwind CSS to create a responsive and visually appealing website, ensuring a seamless user experience across devices.
 
