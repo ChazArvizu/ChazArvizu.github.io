@@ -15,7 +15,8 @@ export default defineConfig({
 
     socialLinks: [
       { icon: 'github', link: 'https://github.com/ChazArvizu' },
-      { icon: 'linkedin', link: 'https://www.linkedin.com/in/chaz-arvizu-11816b2a2/' }
+      { icon: 'linkedin', link: 'https://www.linkedin.com/in/chaz-arvizu-11816b2a2/' },
+      { icon: 'credly', link: 'https://www.credly.com/users/chaz-arvizu', ariaLabel: 'Credly' }
     ]
   }
 })
