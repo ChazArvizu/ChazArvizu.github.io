@@ -1,7 +1,9 @@
 <template>
   <div class="square-heatmap">
     <div class="toggle-row">
-      <div class="filters" role="tablist" aria-label="Piece filter">
+      <div class="chip-group">
+        <p class="chip-label">Pieces</p>
+        <div class="filters" role="tablist" aria-label="Piece filter">
         <button
           v-for="option in pieceOptions"
           :key="option.value"
@@ -11,8 +13,11 @@
         >
           {{ option.label }}
         </button>
+        </div>
       </div>
-      <div class="filters" role="tablist" aria-label="Color filter">
+      <div class="chip-group">
+        <p class="chip-label">Color</p>
+        <div class="filters" role="tablist" aria-label="Color filter">
         <button
           v-for="option in colorOptions"
           :key="option.value"
@@ -22,6 +27,7 @@
         >
           {{ option.label }}
         </button>
+        </div>
       </div>
     </div>
 
@@ -160,6 +166,13 @@ function tooltipText(square) {
   background: var(--vp-c-brand-1);
   border-color: var(--vp-c-brand-1);
   color: #fff;
+}
+
+.chip-label {
+  margin: 0 0 0.28rem;
+  color: var(--vp-c-text-2);
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 .muted {
