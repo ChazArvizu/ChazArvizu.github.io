@@ -17,7 +17,7 @@
       </button>
     </div>
 
-    <div class="scroll">
+    <div ref="scroller" class="scroll">
       <div class="chart" :style="{ '--weeks': calendar.weeks.length }">
         <div class="month-row">
           <span
@@ -84,7 +84,7 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { buildCalendar } from '../chessHeatmaps'
 import { formatChicagoDateKey } from '../chessTime'
 import { heatBlue, heatRed, neutralCell } from '../chessHeatColors'
@@ -100,6 +100,16 @@ const activeDay = ref(null)
 const weekdayLabels = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
 const calendar = computed(() => buildCalendar(props.games))
+const scroller = ref(null)
+
+async function scrollToLatest() {
+  await nextTick()
+  const el = scroller.value
+  if (el) el.scrollLeft = el.scrollWidth
+}
+
+onMounted(scrollToLatest)
+watch(() => props.games, scrollToLatest)
 
 function gamesColor(amount) {
   return heatBlue(amount)
@@ -162,6 +172,8 @@ function tooltipText(day) {
 
 .scroll {
   overflow-x: auto;
+  overflow-y: hidden;
+  touch-action: pan-x pan-y;
   padding-bottom: 0.25rem;
 }
 

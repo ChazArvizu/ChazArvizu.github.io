@@ -73,6 +73,11 @@
       </section>
 
       <section class="panel">
+        <h3>Where pieces land</h3>
+        <SquareHeatmap :games="filteredGames" :theme-tick="themeTick" />
+      </section>
+
+      <section class="panel">
         <h3>Results by color</h3>
         <div class="chart-wrap short">
           <canvas ref="colorCanvas" aria-label="Results by color chart"></canvas>
@@ -92,24 +97,19 @@
                 <th>Opening</th>
                 <th>Games</th>
                 <th>Win rate</th>
-                <th>W / L / D</th>
+                <th>W-L-D</th>
               </tr>
             </thead>
             <tbody>
               <tr v-for="opening in openings" :key="opening.name">
-                <td>{{ opening.name }}</td>
-                <td>{{ opening.games }}</td>
-                <td>{{ formatPercent(opening.winRate) }}</td>
-                <td>{{ opening.win }} / {{ opening.loss }} / {{ opening.draw }}</td>
+                <td class="opening-name">{{ opening.name }}</td>
+                <td class="nowrap">{{ opening.games }}</td>
+                <td class="nowrap">{{ formatPercent(opening.winRate) }}</td>
+                <td class="nowrap">{{ opening.win }}-{{ opening.loss }}-{{ opening.draw }}</td>
               </tr>
             </tbody>
           </table>
         </div>
-      </section>
-
-      <section class="panel">
-        <h3>Where pieces land</h3>
-        <SquareHeatmap :games="filteredGames" :theme-tick="themeTick" />
       </section>
 
       <section class="panel-grid">
@@ -648,6 +648,14 @@ th {
   font-weight: 600;
 }
 
+.opening-name {
+  width: 100%;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
 @media (max-width: 720px) {
   .stat-grid,
   .panel-grid {
@@ -660,9 +668,23 @@ th {
   }
 }
 
-@media (max-width: 420px) {
-  .stat-grid,
+@media (max-width: 640px) {
   .panel-grid {
+    grid-template-columns: 1fr;
+  }
+
+  table {
+    font-size: 0.8rem;
+  }
+
+  th,
+  td {
+    padding: 0.32rem 0.28rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .stat-grid {
     grid-template-columns: 1fr;
   }
 
