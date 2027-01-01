@@ -57,7 +57,7 @@
 
       <p class="filter-summary muted">
         Showing {{ filteredGames.length }} {{ timeClassLabel }} games.
-        Times use your local timezone.
+        Times are shown in Central Time (CT).
       </p>
 
       <section class="panel">
@@ -151,6 +151,7 @@ import {
   resultsByWeekday,
   topOpenings,
 } from '../chessStatsData'
+import { formatChicagoAxisDate, formatChicagoDateTime, formatChicagoHour } from '../chessTime'
 import CalendarHeatmap from './CalendarHeatmap.vue'
 import SquareHeatmap from './SquareHeatmap.vue'
 
@@ -264,6 +265,7 @@ function themeColors() {
     text: cssVar('--vp-c-text-1', dark ? '#e2e8f0' : '#1f2937'),
     muted: cssVar('--vp-c-text-2', dark ? '#94a3b8' : '#4b5563'),
     grid: cssVar('--vp-c-divider', dark ? '#334155' : '#e5e7eb'),
+    tooltipBg: cssVar('--vp-c-bg', dark ? '#1b1b1f' : '#ffffff'),
     brand: cssVar('--vp-c-brand-1', '#3A8DFF'),
     win: dark ? '#4ade80' : '#15803d',
     loss: dark ? '#f87171' : '#b91c1c',
@@ -298,6 +300,9 @@ function baseOptions(colors, extra = {}) {
       tooltip: {
         titleColor: colors.text,
         bodyColor: colors.text,
+        backgroundColor: colors.tooltipBg,
+        borderColor: colors.grid,
+        borderWidth: 1,
       },
     },
     scales: extra.scales,
@@ -316,6 +321,14 @@ function makeChart(canvas, config) {
   if (!canvas || !Chart) return
   const chart = new Chart(canvas, config)
   charts.push(chart)
+}
+
+function formatChartTime(timestamp) {
+  return formatChicagoDateTime(timestamp)
+}
+
+function hourLabel(hour) {
+  return formatChicagoHour(hour)
 }
 
 function stackedBarConfig(labels, buckets, colors) {
@@ -364,13 +377,25 @@ function renderCharts() {
     options: {
       ...baseOptions(colors),
       parsing: false,
+      plugins: {
+        ...baseOptions(colors).plugins,
+        tooltip: {
+          ...baseOptions(colors).plugins.tooltip,
+          callbacks: {
+            title(items) {
+              const timestamp = items[0]?.parsed?.x
+              return timestamp == null ? '' : formatChartTime(timestamp)
+            },
+          },
+        },
+      },
       scales: {
         x: {
           type: 'linear',
           ...axisStyle(colors),
           ticks: {
             ...axisStyle(colors).ticks,
-            callback: (value) => new Date(value).toLocaleDateString(undefined, { month: 'short', year: '2-digit' }),
+            callback: (value) => formatChicagoAxisDate(value),
           },
         },
         y: {
@@ -403,7 +428,7 @@ function renderCharts() {
 
   const hours = resultsByHour(games)
   makeChart(hourCanvas.value, stackedBarConfig(
-    hours.map((item) => `${item.hour}`),
+    hours.map((item) => hourLabel(item.hour)),
     hours,
     colors,
   ))
