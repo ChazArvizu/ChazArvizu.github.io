@@ -47,6 +47,8 @@ jobs:
         run: npm ci
       - name: Build with VitePress
         run: npm run docs:build
+      # Chess.com sometimes answers GitHub Actions with a Cloudflare 403 challenge,
+      # so the profile URL is excluded even though the page itself is public.
       - name: Check links
         uses: lycheeverse/lychee-action@v2
         with:
@@ -58,6 +60,7 @@ jobs:
             --fallback-extensions html
             --index-files index.html
             --exclude "^mailto:"
+            --exclude "^https://www\\.chess\\.com/member/hyperduck18$"
             --accept "100..=103,200..=299,429,999"
             --max-retries 3
             --retry-wait-time 2
