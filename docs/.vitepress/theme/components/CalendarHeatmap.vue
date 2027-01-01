@@ -86,6 +86,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { buildCalendar } from '../chessHeatmaps'
+import { formatChicagoDateKey } from '../chessTime'
 import { heatBlue, heatRed, neutralCell } from '../chessHeatColors'
 
 const props = defineProps({
@@ -129,12 +130,7 @@ function cellColor(day) {
 
 function tooltipText(day) {
   if (!day?.inRange) return ''
-  const date = new Date(`${day.date}T00:00:00`).toLocaleDateString(undefined, {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  })
+  const date = formatChicagoDateKey(day.date)
   const change = day.ratingChange > 0 ? `+${day.ratingChange}` : `${day.ratingChange}`
   return `${date}: ${day.games} games, ${day.win}W / ${day.loss}L / ${day.draw}D, rating ${change}`
 }

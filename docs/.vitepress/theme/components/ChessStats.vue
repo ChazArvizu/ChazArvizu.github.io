@@ -57,7 +57,7 @@
 
       <p class="filter-summary muted">
         Showing {{ filteredGames.length }} {{ timeClassLabel }} games.
-        Times use your local timezone.
+        Times are shown in Central Time (CT).
       </p>
 
       <section class="panel">
@@ -151,6 +151,7 @@ import {
   resultsByWeekday,
   topOpenings,
 } from '../chessStatsData'
+import { formatChicagoAxisDate, formatChicagoDateTime, formatChicagoHour } from '../chessTime'
 import CalendarHeatmap from './CalendarHeatmap.vue'
 import SquareHeatmap from './SquareHeatmap.vue'
 
@@ -323,19 +324,11 @@ function makeChart(canvas, config) {
 }
 
 function formatChartTime(timestamp) {
-  return new Date(timestamp).toLocaleString(undefined, {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit',
-  })
+  return formatChicagoDateTime(timestamp)
 }
 
 function hourLabel(hour) {
-  const date = new Date()
-  date.setHours(hour, 0, 0, 0)
-  return date.toLocaleTimeString(undefined, { hour: 'numeric' })
+  return formatChicagoHour(hour)
 }
 
 function stackedBarConfig(labels, buckets, colors) {
@@ -402,7 +395,7 @@ function renderCharts() {
           ...axisStyle(colors),
           ticks: {
             ...axisStyle(colors).ticks,
-            callback: (value) => new Date(value).toLocaleDateString(undefined, { month: 'short', year: '2-digit' }),
+            callback: (value) => formatChicagoAxisDate(value),
           },
         },
         y: {

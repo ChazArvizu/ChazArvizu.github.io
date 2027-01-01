@@ -1,8 +1,9 @@
 import { parseGamesInChunks } from './chessHeatmaps'
+import { chicagoParts } from './chessTime'
 
 const USERNAME = 'hyperduck18'
 const API_BASE = `https://api.chess.com/pub/player/${USERNAME}`
-const CACHE_PREFIX = 'chess-stats:v2:'
+const CACHE_PREFIX = 'chess-stats:v3:'
 const CACHE_TTL_MS = 20 * 60 * 1000
 const MAX_RETRIES = 4
 
@@ -300,7 +301,7 @@ export function resultsByHour(games) {
   }))
   for (const game of games) {
     if (!game.endTime) continue
-    const hour = new Date(game.endTime * 1000).getHours()
+    const hour = chicagoParts(game.endTime * 1000).hour
     buckets[hour][game.outcome] += 1
     buckets[hour].games += 1
   }
@@ -318,7 +319,7 @@ export function resultsByWeekday(games) {
   }))
   for (const game of games) {
     if (!game.endTime) continue
-    const day = new Date(game.endTime * 1000).getDay()
+    const day = chicagoParts(game.endTime * 1000).weekdayIndex
     buckets[day][game.outcome] += 1
     buckets[day].games += 1
   }

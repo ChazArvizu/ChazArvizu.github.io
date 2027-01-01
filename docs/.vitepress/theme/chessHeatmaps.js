@@ -1,3 +1,5 @@
+import { chicagoDateKey, formatUtcMonth, utcDateKey } from './chessTime'
+
 const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']
 const PIECES = ['p', 'n', 'b', 'r', 'q', 'k']
 
@@ -102,22 +104,14 @@ export function boardSquares({ flipped = false } = {}) {
   return { squares, files, ranks }
 }
 
-export function localDateKey(timestampSeconds) {
-  const date = new Date(timestampSeconds * 1000)
-  const year = date.getFullYear()
-  const month = String(date.getMonth() + 1).padStart(2, '0')
-  const day = String(date.getDate()).padStart(2, '0')
-  return `${year}-${month}-${day}`
-}
-
 function parseDateKey(key) {
   const [year, month, day] = key.split('-').map(Number)
-  return new Date(year, month - 1, day)
+  return new Date(Date.UTC(year, month - 1, day))
 }
 
 function addDays(date, amount) {
   const next = new Date(date)
-  next.setDate(next.getDate() + amount)
+  next.setUTCDate(next.getUTCDate() + amount)
   return next
 }
 
@@ -145,7 +139,7 @@ export function dailyRatingChanges(games) {
     .sort((a, b) => a.endTime - b.endTime)
 
   for (const game of ordered) {
-    const key = localDateKey(game.endTime)
+    const key = chicagoDateKey(game.endTime)
     const bucket = byDay.get(key) || {
       date: key,
       games: 0,
@@ -191,8 +185,8 @@ export function buildCalendar(games) {
   const keys = [...byDay.keys()].sort()
   const start = parseDateKey(keys[0])
   const end = parseDateKey(keys[keys.length - 1])
-  start.setDate(start.getDate() - start.getDay())
-  end.setDate(end.getDate() + (6 - end.getDay()))
+  start.setUTCDate(start.getUTCDate() - start.getUTCDay())
+  end.setUTCDate(end.getUTCDate() + (6 - end.getUTCDay()))
 
   const weeks = []
   const months = []
@@ -201,7 +195,7 @@ export function buildCalendar(games) {
   let previousMonth = ''
   while (cursor <= end) {
     const days = []
-    const weekMonth = cursor.toLocaleDateString(undefined, { month: 'short' })
+    const weekMonth = formatUtcMonth(cursor)
     if (weekMonth !== previousMonth) {
       const previousLabel = months[months.length - 1]
       if (!previousLabel || weekIndex - previousLabel.week >= 3) {
@@ -210,7 +204,7 @@ export function buildCalendar(games) {
       previousMonth = weekMonth
     }
     for (let i = 0; i < 7; i++) {
-      const key = localDateKey(cursor.getTime() / 1000)
+      const key = utcDateKey(cursor)
       const inRange = cursor >= parseDateKey(keys[0]) && cursor <= parseDateKey(keys[keys.length - 1])
       days.push({
         date: key,
