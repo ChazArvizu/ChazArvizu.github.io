@@ -64,7 +64,11 @@
       <template v-else>
         <span>Losses</span>
         <span class="swatch" :style="{ background: ratingColor(-1) }"></span>
-        <span class="swatch" :style="{ background: 'var(--vp-c-divider)' }"></span>
+        <span class="swatch" :style="{ background: ratingColor(-0.66) }"></span>
+        <span class="swatch" :style="{ background: ratingColor(-0.33) }"></span>
+        <span class="swatch" :style="{ background: neutralColor() }"></span>
+        <span class="swatch" :style="{ background: ratingColor(0.33) }"></span>
+        <span class="swatch" :style="{ background: ratingColor(0.66) }"></span>
         <span class="swatch" :style="{ background: ratingColor(1) }"></span>
         <span>Gains</span>
       </template>
@@ -73,12 +77,16 @@
     <p class="tooltip" role="status">
       {{ activeDay?.inRange ? tooltipText(activeDay) : 'Hover or tap a day for games, record, and rating change.' }}
     </p>
+    <p class="note">
+      Rating change is the rating after the last game of the day minus the rating after the previous game in the same time class. The first day of a time class starts from the rating after that first game, because the archive does not include the rating from before it.
+    </p>
   </div>
 </template>
 
 <script setup>
 import { computed, ref } from 'vue'
 import { buildCalendar } from '../chessHeatmaps'
+import { heatBlue, heatRed, neutralCell } from '../chessHeatColors'
 
 const props = defineProps({
   games: { type: Array, default: () => [] },
@@ -92,48 +100,29 @@ const weekdayLabels = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
 const calendar = computed(() => buildCalendar(props.games))
 
-function cssVar(name, fallback) {
-  if (typeof document === 'undefined') return fallback
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback
-}
-
-function mix(from, to, amount) {
-  const parse = (value) => {
-    const hex = value.replace('#', '')
-    if (!/^[0-9a-fA-F]{3,6}$/.test(hex)) return null
-    const full = hex.length === 3 ? hex.split('').map((c) => c + c).join('') : hex
-    return [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16))
-  }
-  const a = parse(from)
-  const b = parse(to)
-  if (!a || !b) return to
-  return `rgb(${a.map((channel, i) => Math.round(channel + (b[i] - channel) * amount)).join(', ')})`
-}
-
 function gamesColor(amount) {
-  const dark = document.documentElement.classList.contains('dark')
-  return mix(
-    cssVar('--vp-c-bg', dark ? '#1b1b1f' : '#ffffff'),
-    dark ? '#4ade80' : '#15803d',
-    Math.max(0.12, amount),
-  )
+  return heatBlue(amount)
 }
 
 function ratingColor(amount) {
-  const dark = document.documentElement.classList.contains('dark')
-  if (amount === 0) return cssVar('--vp-c-bg-soft', dark ? '#161618' : '#f6f6f7')
-  if (amount > 0) return mix(cssVar('--vp-c-bg-soft', '#f6f6f7'), dark ? '#4ade80' : '#15803d', Math.min(1, amount))
-  return mix(cssVar('--vp-c-bg-soft', '#f6f6f7'), dark ? '#f87171' : '#b91c1c', Math.min(1, Math.abs(amount)))
+  if (amount === 0) return neutralCell()
+  if (amount > 0) return heatBlue(Math.min(1, amount))
+  return heatRed(Math.min(1, Math.abs(amount)))
+}
+
+function neutralColor() {
+  void props.themeTick
+  return neutralCell()
 }
 
 function cellColor(day) {
   void props.themeTick
   if (!day.inRange) return 'transparent'
   if (metric.value === 'games') {
-    if (!day.games) return cssVar('--vp-c-bg-soft', '#f6f6f7')
+    if (!day.games) return neutralCell()
     return gamesColor(day.games / (calendar.value.maxGames || 1))
   }
-  if (!day.games) return cssVar('--vp-c-bg-soft', '#f6f6f7')
+  if (!day.games || day.ratingChange === 0) return neutralCell()
   const maxAbs = calendar.value.maxAbsRating || 1
   return ratingColor(day.ratingChange / maxAbs)
 }
@@ -242,6 +231,7 @@ function tooltipText(day) {
 
 .legend {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.3rem;
   margin-top: 0.65rem;
@@ -260,6 +250,12 @@ function tooltipText(day) {
   margin: 0.5rem 0 0;
   color: var(--vp-c-text-1);
   font-size: 0.9rem;
+}
+
+.note {
+  margin: 0.35rem 0 0;
+  color: var(--vp-c-text-2);
+  font-size: 0.8rem;
 }
 
 @media (max-width: 420px) {

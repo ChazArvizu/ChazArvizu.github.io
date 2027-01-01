@@ -1,4 +1,4 @@
-import { attachRatingDeltas, parseGamesInChunks } from './chessHeatmaps'
+import { parseGamesInChunks } from './chessHeatmaps'
 
 const USERNAME = 'hyperduck18'
 const API_BASE = `https://api.chess.com/pub/player/${USERNAME}`
@@ -219,7 +219,6 @@ export async function loadChessStats({
   }
 
   games.sort((a, b) => a.endTime - b.endTime)
-  attachRatingDeltas(games)
 
   return {
     stats: summarizeStats(stats),

@@ -59,16 +59,6 @@ export async function parseGamesInChunks(games, onProgress = () => {}) {
   return games
 }
 
-export function attachRatingDeltas(games) {
-  const lastRating = {}
-  for (const game of games) {
-    const previous = lastRating[game.timeClass]
-    game.ratingDelta = previous != null && game.rating != null ? game.rating - previous : 0
-    if (game.rating != null) lastRating[game.timeClass] = game.rating
-  }
-  return games
-}
-
 function squareName(fileIndex, rankIndex) {
   return `${FILES[fileIndex]}${rankIndex + 1}`
 }
@@ -131,14 +121,30 @@ function addDays(date, amount) {
   return next
 }
 
-export function buildCalendar(games) {
-  if (!games.length) {
-    return { weeks: [], months: [], maxGames: 0, maxAbsRating: 0 }
+function lastRatedGame(dayGames) {
+  for (let i = dayGames.length - 1; i >= 0; i--) {
+    if (dayGames[i].rating != null) return dayGames[i]
   }
+  return null
+}
 
+function firstRatedGame(dayGames) {
+  return dayGames.find((game) => game.rating != null) || null
+}
+
+// Daily rating change is the rating after the last game of the day minus the
+// rating after the most recent earlier game in the same time class. Chess.com
+// stores the rating after each game, and the PGN Elo matches that same number,
+// so the rating before the first game of a time class is not in the archive.
+// That first day therefore starts from the rating after the first game.
+export function dailyRatingChanges(games) {
   const byDay = new Map()
-  for (const game of games) {
-    if (!game.endTime) continue
+  const ordered = games
+    .filter((game) => game.endTime)
+    .slice()
+    .sort((a, b) => a.endTime - b.endTime)
+
+  for (const game of ordered) {
     const key = localDateKey(game.endTime)
     const bucket = byDay.get(key) || {
       date: key,
@@ -147,12 +153,40 @@ export function buildCalendar(games) {
       loss: 0,
       draw: 0,
       ratingChange: 0,
+      byClass: {},
     }
     bucket.games += 1
-    bucket[game.outcome] += 1
-    bucket.ratingChange += game.ratingDelta || 0
+    if (bucket[game.outcome] != null) bucket[game.outcome] += 1
+    const timeClass = game.timeClass || 'unknown'
+    if (!bucket.byClass[timeClass]) bucket.byClass[timeClass] = []
+    bucket.byClass[timeClass].push(game)
     byDay.set(key, bucket)
   }
+
+  const previousRating = {}
+  for (const key of [...byDay.keys()].sort()) {
+    const bucket = byDay.get(key)
+    let change = 0
+    for (const [timeClass, dayGames] of Object.entries(bucket.byClass)) {
+      const endGame = lastRatedGame(dayGames)
+      if (!endGame) continue
+      const baseline = previousRating[timeClass] ?? firstRatedGame(dayGames)?.rating
+      if (baseline != null) change += endGame.rating - baseline
+      previousRating[timeClass] = endGame.rating
+    }
+    bucket.ratingChange = change
+    delete bucket.byClass
+  }
+
+  return byDay
+}
+
+export function buildCalendar(games) {
+  if (!games.length) {
+    return { weeks: [], months: [], maxGames: 0, maxAbsRating: 0 }
+  }
+
+  const byDay = dailyRatingChanges(games)
 
   const keys = [...byDay.keys()].sort()
   const start = parseDateKey(keys[0])

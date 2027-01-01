@@ -71,6 +71,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { aggregateSquareCounts, boardSquares } from '../chessHeatmaps'
+import { heatBlue } from '../chessHeatColors'
 
 const props = defineProps({
   games: { type: Array, default: () => [] },
@@ -112,45 +113,16 @@ function countFor(square) {
   return aggregate.value.counts[rankIndex * 8 + fileIndex] || 0
 }
 
-function parseColor(value) {
-  const hex = value.replace('#', '')
-  if (/^[0-9a-fA-F]{3}$/.test(hex) || /^[0-9a-fA-F]{6}$/.test(hex)) {
-    const full = hex.length === 3 ? hex.split('').map((c) => c + c).join('') : hex
-    return [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16))
-  }
-  const rgb = value.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/)
-  return rgb ? [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])] : null
-}
-
-function mix(from, to, amount) {
-  const a = parseColor(from)
-  const b = parseColor(to)
-  if (!a || !b) return to
-  return `rgb(${a.map((channel, i) => Math.round(channel + (b[i] - channel) * amount)).join(', ')})`
-}
-
-function cssVar(name, fallback) {
-  if (typeof document === 'undefined') return fallback
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback
-}
-
-function heatColor(amount) {
-  const dark = typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
-  const from = cssVar('--vp-c-bg-soft', dark ? '#1e293b' : '#f6f6f7')
-  const to = cssVar('--vp-c-brand-1', '#3A8DFF')
-  return mix(from, to, Math.max(0.08, amount))
-}
-
 function squareColor(square) {
   void props.themeTick
   const max = aggregate.value.max || 1
   const amount = countFor(square) / max
-  return heatColor(amount)
+  return heatBlue(amount)
 }
 
 function legendColor(step) {
   void props.themeTick
-  return heatColor(step / 5)
+  return heatBlue(step / 5)
 }
 
 function tooltipText(square) {
