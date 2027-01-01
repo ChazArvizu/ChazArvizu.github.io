@@ -68,6 +68,11 @@
       </section>
 
       <section class="panel">
+        <h3>Games by day</h3>
+        <CalendarHeatmap :games="filteredGames" :theme-tick="themeTick" />
+      </section>
+
+      <section class="panel">
         <h3>Results by color</h3>
         <div class="chart-wrap short">
           <canvas ref="colorCanvas" aria-label="Results by color chart"></canvas>
@@ -100,6 +105,11 @@
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section class="panel">
+        <h3>Where pieces land</h3>
+        <SquareHeatmap :games="filteredGames" :theme-tick="themeTick" />
       </section>
 
       <section class="panel-grid">
@@ -141,6 +151,8 @@ import {
   resultsByWeekday,
   topOpenings,
 } from '../chessStatsData'
+import CalendarHeatmap from './CalendarHeatmap.vue'
+import SquareHeatmap from './SquareHeatmap.vue'
 
 const timeClassOptions = [
   { value: 'rapid', label: 'Rapid' },
@@ -155,6 +167,7 @@ const progress = ref('Loading Chess.com games…')
 const errorMessage = ref('')
 const payload = ref(null)
 const timeClass = ref('rapid')
+const themeTick = ref(0)
 
 const ratingCanvas = ref(null)
 const colorCanvas = ref(null)
@@ -188,6 +201,7 @@ onMounted(async () => {
   const chartModule = await import('chart.js/auto')
   Chart = chartModule.default
   themeObserver = new MutationObserver(() => {
+    themeTick.value += 1
     if (payload.value) renderCharts()
   })
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })

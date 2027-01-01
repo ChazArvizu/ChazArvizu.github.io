@@ -1,6 +1,8 @@
+import { attachRatingDeltas, parseGamesInChunks } from './chessHeatmaps'
+
 const USERNAME = 'hyperduck18'
 const API_BASE = `https://api.chess.com/pub/player/${USERNAME}`
-const CACHE_PREFIX = 'chess-stats:v1:'
+const CACHE_PREFIX = 'chess-stats:v2:'
 const CACHE_TTL_MS = 20 * 60 * 1000
 const MAX_RETRIES = 4
 
@@ -97,15 +99,19 @@ async function fetchJson(url, { bypassCache = false, cache = true } = {}) {
   throw lastError || new Error(`Failed to fetch ${url}`)
 }
 
-async function fetchArchiveGames(url, { bypassCache = false } = {}) {
+async function fetchArchiveGames(url, { bypassCache = false, onProgress = () => {} } = {}) {
   const cacheKey = `archive:${url}`
   if (!bypassCache) {
     const cached = cacheGet(cacheKey)
-    if (cached) return cached
+    if (cached?.length && cached.every((game) => game.lands)) return cached
   }
   const month = await fetchJson(url, { bypassCache, cache: false })
   const monthGames = Array.isArray(month?.games) ? month.games : []
-  const compact = monthGames.map(compactGame)
+  const compact = monthGames.map((game) => ({
+    ...compactGame(game),
+    pgn: game.pgn || '',
+  }))
+  await parseGamesInChunks(compact, onProgress)
   cacheSet(cacheKey, compact)
   return compact
 }
@@ -205,11 +211,15 @@ export async function loadChessStats({
   const games = []
   for (let i = 0; i < archives.length; i++) {
     onProgress(`Loading archive ${i + 1} of ${archives.length}…`)
-    const monthGames = await fetchArchiveGames(archives[i], { bypassCache })
+    const monthGames = await fetchArchiveGames(archives[i], {
+      bypassCache,
+      onProgress: (message) => onProgress(`${message} Archive ${i + 1} of ${archives.length}.`),
+    })
     games.push(...monthGames)
   }
 
   games.sort((a, b) => a.endTime - b.endTime)
+  attachRatingDeltas(games)
 
   return {
     stats: summarizeStats(stats),
