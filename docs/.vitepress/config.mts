@@ -23,6 +23,7 @@ export default defineConfig({
             text: 'Experiments & Visuals', items: [
               { text: 'Lorenz Attractor', link: '/projects/lorenz-attractor' },
               { text: 'Solar System Simulator', link: '/projects/solar-system' },
+              { text: 'Chess.com Stats', link: '/projects/chess-stats' },
             ]
           }
         ]

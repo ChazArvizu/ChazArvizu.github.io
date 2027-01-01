@@ -8,6 +8,8 @@
     "vitepress": "^1.6.4"
   },
   "dependencies": {
+    "chart.js": "^4.6.4",
+    "chess.js": "^1.4.0",
     "p5": "^2.4.0"
   }
 }
