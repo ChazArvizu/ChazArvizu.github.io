@@ -104,6 +104,62 @@ export function boardSquares({ flipped = false } = {}) {
   return { squares, files, ranks }
 }
 
+function weekContaining(weeks, dateKey) {
+  return weeks.findIndex((week) => week.some((day) => day.date === dateKey))
+}
+
+function nextMonth(year, month) {
+  return month === 12 ? { year: year + 1, month: 1 } : { year, month: month + 1 }
+}
+
+// Label the column that contains the 1st of each month. The first month is
+// pinned to the left edge when the range starts after the 1st. Labels closer
+// than 2 columns are resolved by shifting the newer label right, or by keeping
+// the newer label when there is no room.
+function monthLabels(weeks, firstKey, lastKey) {
+  const labels = [{
+    label: formatUtcMonth(parseDateKey(firstKey)),
+    week: 0,
+  }]
+
+  let year = Number(firstKey.slice(0, 4))
+  let month = Number(firstKey.slice(5, 7))
+  const lastYear = Number(lastKey.slice(0, 4))
+  const lastMonth = Number(lastKey.slice(5, 7))
+  ;({ year, month } = nextMonth(year, month))
+
+  while (year < lastYear || (year === lastYear && month <= lastMonth)) {
+    const firstOfMonth = `${year}-${String(month).padStart(2, '0')}-01`
+    const week = weekContaining(weeks, firstOfMonth)
+    if (week >= 0) {
+      labels.push({
+        label: formatUtcMonth(parseDateKey(firstOfMonth)),
+        week,
+      })
+    }
+    ;({ year, month } = nextMonth(year, month))
+  }
+
+  const minGap = 2
+  const kept = []
+  for (let i = 0; i < labels.length; i++) {
+    const label = labels[i]
+    const previous = kept[kept.length - 1]
+    if (!previous || label.week - previous.week >= minGap) {
+      kept.push({ ...label })
+      continue
+    }
+    const shifted = previous.week + minGap
+    const nextWeek = labels[i + 1]?.week ?? weeks.length
+    if (shifted < weeks.length && shifted < nextWeek) {
+      kept.push({ ...label, week: shifted })
+    } else {
+      kept[kept.length - 1] = { ...label }
+    }
+  }
+  return kept
+}
+
 function parseDateKey(key) {
   const [year, month, day] = key.split('-').map(Number)
   return new Date(Date.UTC(year, month - 1, day))
@@ -189,20 +245,9 @@ export function buildCalendar(games) {
   end.setUTCDate(end.getUTCDate() + (6 - end.getUTCDay()))
 
   const weeks = []
-  const months = []
   let cursor = new Date(start)
-  let weekIndex = 0
-  let previousMonth = ''
   while (cursor <= end) {
     const days = []
-    const weekMonth = formatUtcMonth(cursor)
-    if (weekMonth !== previousMonth) {
-      const previousLabel = months[months.length - 1]
-      if (!previousLabel || weekIndex - previousLabel.week >= 3) {
-        months.push({ label: weekMonth, week: weekIndex })
-      }
-      previousMonth = weekMonth
-    }
     for (let i = 0; i < 7; i++) {
       const key = utcDateKey(cursor)
       const inRange = cursor >= parseDateKey(keys[0]) && cursor <= parseDateKey(keys[keys.length - 1])
@@ -214,8 +259,9 @@ export function buildCalendar(games) {
       cursor = addDays(cursor, 1)
     }
     weeks.push(days)
-    weekIndex += 1
   }
+
+  const months = monthLabels(weeks, keys[0], keys[keys.length - 1])
 
   const values = [...byDay.values()]
   return {
