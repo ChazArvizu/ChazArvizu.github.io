@@ -65,11 +65,13 @@ export default {
         let canvasWidth
 
         p.setup = () => {
-          p.colorMode(p.HSB, 360, 100, 100)
           canvasWidth = this.containerWidth * canvasWidthPercentage
           const canvasHeight = Math.max(280, Math.min(400, Math.round(canvasWidth * 0.7)))
           const canvas = p.createCanvas(canvasWidth, canvasHeight)
           canvas.parent(this.$refs.container)
+          // p5 2.x: createCanvas() replaces the default canvas and resets color
+          // settings to RGB, so colorMode() must be called after it.
+          p.colorMode(p.HSB, 360, 100, 100)
           sun = new Body(16, p.createVector(0, 0), p.createVector(0, 0), p.color(55, 100, 100))
 
           const planetCount = Math.min(10, Math.max(1, Math.round(Number(this.numPlanets) || 1)))
